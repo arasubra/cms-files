@@ -1,0 +1,114 @@
+{
+  "attestation": {
+    "statements": [
+      "To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."
+    ],
+    "attester": {
+      "name": "John Smith",
+      "title": "Chief Executive Officer"
+    }
+  },
+  "schema_version": "3.0.0",
+  "reporting_entity": {
+    "name": "ABC Health Insurance",
+    "type": "health_insurance_issuer"
+  },
+  "network": {
+    "network_id": "NET001",
+    "network_name": [
+      "ABC Preferred Network"
+    ]
+  },
+  "reporting_period": {
+    "start": "2026-10-01",
+    "end": "2026-12-31"
+  },
+  "last_updated_on": "2026-12-11",
+
+  "provider_references": [
+    {
+      "provider_group_id": 1001,
+      "provider_groups": [
+        {
+          "tin": {
+            "ein": "33-4455667",
+            "business_name": "ABC Medical Group"
+          },
+          "npi": [
+            "1234567890"
+          ]
+        }
+      ]
+    }
+  ],
+
+  "payment_provisions": [
+    {
+      "provision_id": 1,
+      "provision_type": "outlier",
+      "applies_to": "all_rates",
+      "trigger": {
+        "measure": "billed_charges",
+        "threshold": 100000
+      },
+      "method": {
+        "negotiated_type": "percentage",
+        "rate": 0.8,
+        "basis": "billed_charges",
+        "application": "amount_above_threshold",
+        "relation_to_rate": "in_addition_to_rate"
+      },
+      "contract_text": "Outlier payment provision applies when billed charges exceed the specified threshold."
+    }
+  ],
+
+  "capitation_arrangements": [
+    {
+      "capitation_id": 1,
+      "description": "Primary Care PMPM Arrangement",
+      "provider_references": [
+        1001
+      ],
+      "rate": 25.00,
+      "covered_services": [
+        {
+          "billing_code_type": "CPT",
+          "billing_code_type_version": "2026",
+          "range_start": "99201",
+          "range_end": "99499"
+        }
+      ],
+      "expiration_date": "9999-12-31",
+      "additional_information": "Monthly capitation payment for attributed members."
+    }
+  ],
+
+  "in_network": [
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "99213",
+      "description": "Office Visit Established Patient",
+      "negotiated_rates": [
+        {
+          "provider_references": [
+            1001
+          ],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 125.50,
+              "billing_class": "professional",
+              "setting": "outpatient",
+              "service_code": [
+                "11"
+              ],
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

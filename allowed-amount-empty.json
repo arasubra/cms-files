@@ -1,0 +1,18 @@
+{
+  "schema_version": "3.0.0",
+  "reporting_entity": {
+    "name": "F01 Synthetic Test Issuer",
+    "type": "health_insurance_issuer"
+  },
+  "market_segment": "large_group",
+  "reporting_period": {
+    "start": "2026-01-01",
+    "end": "2026-06-30"
+  },
+  "lookback_period": {
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+  },
+  "last_updated_on": "2026-12-11",
+  "out_of_network": []
+}
